@@ -77,17 +77,6 @@ def run(pg_user, pg_pass, pg_host, pg_port, pg_db, year, month, target_table, ch
         total_rows += len(df_chunk)
         print("Inserted:", total_rows)
 
-    count = pd.read_sql("SELECT COUNT(*) FROM yellow_taxi_data;", con=engine).iloc[0, 0]
-    print(total_rows == count)
-
-    # df_csv = pd.read_csv(
-    #     data_path,
-    #     dtype=dtype,
-    #     parse_dates=parse_dates)
-    # 
-    # print(len(df_csv))
-    # print(df_csv["passenger_count"].sum())
-    # print(df_csv["tpep_pickup_datetime"].max())
-    # print(df_csv["tpep_pickup_datetime"].min())
+   
 if __name__ == '__main__':
     run()

@@ -1,10 +1,9 @@
+FROM python:3.13-slim
 
-FROM python:3.13.11-slim
+WORKDIR /code
 
-RUN pip install pandas pyarrow
+RUN pip install --no-cache-dir pandas sqlalchemy  "psycopg[binary]" python-dotenv tqdm click
 
-WORKDIR /app
+COPY ingestion.py .
 
-COPY pipeline.py pipeline.py
-
-ENTRYPOINT ["python", "pipeline.py"]
+ENTRYPOINT ["python", "ingestion.py"]
