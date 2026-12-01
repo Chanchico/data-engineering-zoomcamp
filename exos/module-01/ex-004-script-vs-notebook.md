@@ -44,7 +44,7 @@ Answer in your own words. For every "why", describe **what the tool actually doe
 
 1. A notebook already works. Give **two concrete things** a script with arguments allows that the notebook does not (think: who runs it, from where, how many times, with which data).
 2. `if __name__ == '__main__': run()` — what is `__name__` when you run `python ingest_data.py`, and what is it when another file does `import ingest_data`? What would happen at import time without this guard?
-3. The script takes `--pg-pass=root` on the command line, while your notebook reads `DB_PASSWORD` from `.env`. Name **one concrete risk** of a password on the command line (where does the command line end up?). Which approach do you prefer for the script, and why?
+3. The script takes `--pg-pass=root` on the command line, while your notebook reads `POSTGRES_PASSWORD` from `.env`. Name **one concrete risk** of a password on the command line (where does the command line end up?). Which approach do you prefer for the script, and why?
 4. Compare this script with your ex-002 loop. It does **not** use `index=False`. What will be different in the table compared with your `yellow_taxi_data`? Which tool do you use to confirm it (not a `COUNT(*)`)?
 5. You run the script with `--month=1`, then again with `--month=2`, **same `--target-table`**. Write down, **before running anything**, the final content of the table (which months, roughly how many rows). Is running the script twice with *different* arguments idempotent? Is running it twice with the *same* arguments idempotent? Explain with the mechanism (which line of the code decides it).
 

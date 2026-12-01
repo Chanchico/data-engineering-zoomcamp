@@ -14,19 +14,19 @@ import click
 
 
 db_host = os.environ["DB_HOST"]
-db_port = os.environ["DB_PORT"]
-db_name = os.environ["DB_NAME"]
-db_pw = os.environ["DB_PASSWORD"]
-db_us = os.environ["DB_USERNAME"]
+POSTGRES_PORT = os.environ["POSTGRES_PORT"]
+POSTGRES_DB = os.environ["POSTGRES_DB"]
+POSTGRES_PASSWORD = os.environ["POSTGRES_PASSWORD"]
+POSTGRES_USER = os.environ["POSTGRES_USER"]
 
 data_path = os.environ["URL"]
 
 @click.command()
-@click.option('--pg-user', default=db_us, help='PostgreSQL user')
-@click.option('--pg-pass', default=db_pw, help='PostgreSQL password')
+@click.option('--pg-user', default=POSTGRES_USER, help='PostgreSQL user')
+@click.option('--pg-pass', default=POSTGRES_PASSWORD, help='PostgreSQL password')
 @click.option('--pg-host', default=db_host, help='PostgreSQL host')
-@click.option('--pg-port', default=db_port, type=int, help='PostgreSQL port')
-@click.option('--pg-db', default=db_name, help='PostgreSQL database name')
+@click.option('--pg-port', default=POSTGRES_PORT, type=int, help='PostgreSQL port')
+@click.option('--pg-db', default=POSTGRES_DB, help='PostgreSQL database name')
 @click.option('--target-table', default=os.environ["DATA"], help='Target table name')
 @click.option('--year', default=2021, type=int, help='Year of the data')
 @click.option('--month', default=1, type=int, help='Month of the data')

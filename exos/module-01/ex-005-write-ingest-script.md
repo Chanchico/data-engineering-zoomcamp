@@ -24,7 +24,7 @@ Create `practice/ingest_data.py`:
    | Option | Type | Default |
    |--------|------|---------|
    | `--pg-user` | str | `root` |
-   | `--pg-pass` | str | read from the `DB_PASSWORD` environment variable, **no hard-coded password in the code** |
+   | `--pg-pass` | str | read from the `POSTGRES_PASSWORD` environment variable, **no hard-coded password in the code** |
    | `--pg-host` | str | `localhost` |
    | `--pg-port` | int | `5432` |
    | `--pg-db` | str | `ny_taxi` |
